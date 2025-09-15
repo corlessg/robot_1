@@ -27,7 +27,7 @@ def select_input_device():
 
 
 def main():
-    # arm = ArmController(port="/dev/ttySUB0", baudrate=115200)
+    arm = ArmController(port="/dev/ttySUB0", baudrate=115200)
 
     # intelligently get the right device
     

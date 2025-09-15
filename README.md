@@ -25,4 +25,32 @@ The Arduino interprets those commands and controls servos to move the arm (start
 ---
 
 ## 📂 Project Structure
+robot_arm_project/
+│── README.md # this file
+│── firmware/ # Arduino firmware
+│ ├── robot_arm_firmware.ino
+│ ├── servo_manager.cpp
+│ ├── servo_manager.h
+│ └── commands.h
+│
+├── python/ # Python voice + control stack
+│ ├── voice_arm/
+│ │ ├── main.py # entry point (speech → parser → serial)
+│ │ ├── speech/
+│ │ │ ├── recognizer.py # Whisper + mic input
+│ │ │ ├── parser.py # rule-based command parser
+│ │ │ └── intent_schemas.py
+│ │ ├── control/
+│ │ │ ├── serial_interface.py # Arduino comms
+│ │ │ └── command_builder.py
+│ │ └── utils/ # configs, logging
+│ └── tests/
+│
+├── docs/
+│ ├── hardware_setup.md # wiring diagrams, servo pin mapping
+│ ├── commands.md # command protocol spec
+│ └── usage.md # running Python + Arduino together
+│
+└── simulation/ # (future) ROS2/Gazebo configs
+
 
